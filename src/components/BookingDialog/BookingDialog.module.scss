@@ -1,0 +1,87 @@
+.bookingDialog {
+  width: min(var(--dialog-width), calc(100% - var(--space-8)));
+  max-height: calc(100% - var(--space-8));
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow-dialog);
+}
+
+.bookingDialog::backdrop {
+  background: var(--backdrop);
+}
+
+.dialogHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.dialogHeading h2 {
+  font-size: var(--font-heading);
+  letter-spacing: -0.6px;
+}
+
+:global(.field-error) {
+  color: var(--error);
+  font-size: var(--font-label);
+  line-height: 1.5;
+}
+
+:global(.dialog-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.danger {
+  background: var(--error);
+  color: var(--on-dark);
+  border-color: var(--error);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--error-hover);
+}
+
+.bookingDialog > div > p {
+  line-height: 1.5;
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 380px) {
+  .bookingDialog {
+    padding: var(--space-4);
+  }
+}
+
+.bookingDetails {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3) var(--space-4);
+}
+
+.bookingDetails dt {
+  color: var(--muted);
+}
+
+.bookingDetails dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.bookingDialog {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 380px) {
+  :global(.dialog-actions) :global(.primary) {
+    width: 100%;
+  }
+}

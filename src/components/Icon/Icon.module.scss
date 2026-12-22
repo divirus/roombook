@@ -1,0 +1,8 @@
+:global(.icon) {
+  display: inline-block;
+  background-color: currentColor;
+  mask: center / contain no-repeat;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex: none;
+}

@@ -1,0 +1,78 @@
+.dateToolbar {
+  padding: var(--space-5) var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.dateNavigation,
+.dateActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dateActions {
+  margin-left: auto;
+}
+
+.dateToolbar h3 {
+  font-size: 18px;
+  font-weight: 670;
+  letter-spacing: -0.35px;
+}
+
+.datePicker input {
+  min-height: var(--control-height);
+  padding: 6px 10px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+}
+
+@media (max-width: 700px) {
+  .dateToolbar {
+    padding: var(--space-4);
+  }
+
+  .dateToolbar {
+    gap: var(--space-3);
+  }
+
+  .dateToolbar h3 {
+    font-size: var(--font-body);
+    flex: 1;
+  }
+
+  .dateActions {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .dateNavigation {
+    gap: var(--space-1);
+  }
+
+  .dateToolbar h3 {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .dateActions {
+    flex-wrap: wrap;
+  }
+
+  .dateActions input {
+    font-size: var(--font-body);
+  }
+
+  .datePicker input {
+    min-height: var(--touch-height);
+  }
+}

@@ -1,0 +1,117 @@
+.hours {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-label);
+}
+
+.hours :global(.icon) {
+  width: 17px;
+  height: 17px;
+}
+
+.roomIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.schedulePanel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+}
+
+.roomHeader {
+  padding: var(--space-6) var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.roomIdentity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.roomIcon {
+  background: var(--room-icon-bg);
+  color: var(--primary);
+  width: var(--room-icon-size);
+  height: var(--room-icon-size);
+  border-radius: 12px;
+}
+
+.roomIcon :global(.icon) {
+  width: 26px;
+  height: 26px;
+}
+
+.roomIdentity h2 {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+
+.roomIdentity p {
+  margin-top: 3px;
+  font-size: var(--font-label);
+  color: var(--muted);
+}
+
+.hours {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 7px var(--space-3);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+:global(.panel-message) {
+  padding: var(--space-8);
+  color: var(--muted);
+}
+
+:global(.panel-message) button {
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 700px) {
+  .roomHeader {
+    padding: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  :global(.panel-message) {
+    padding: var(--space-4);
+  }
+}
+
+.availabilityNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  background: var(--notice-bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: var(--font-label);
+}
+
+.availabilityNote button {
+  min-height: var(--small-button-height);
+  color: var(--primary);
+}
+
+@media (max-width: 700px) {
+  .availabilityNote {
+    padding: var(--space-3) var(--space-4);
+  }
+}

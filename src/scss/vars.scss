@@ -1,0 +1,65 @@
+/* Shared values for the page and booking components. */
+:root {
+  --background: #f4f6fa;
+  --surface: #fff;
+  --surface-hover: #f0f3f9;
+  --schedule-header: #f7f9fc;
+  --room-icon-bg: #e9eeff;
+  --notice-bg: #f0f3ff;
+  --text: #17243a;
+  --muted: #58677d;
+  --on-dark: #fff;
+  --primary: #284dcc;
+  --primary-hover: #203eaa;
+  --focus: var(--primary);
+  --border: #dce3ed;
+  --input-border: #75849a;
+  --error: #a32229;
+  --error-hover: #821b20;
+  --slot-free: #71819a;
+  --slot-past: #8793a6;
+  --backdrop: #17243a70;
+
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-caption: 13px;
+  --font-label: 14px;
+  --font-body: 16px;
+  --font-heading: 24px;
+  --font-page-title: clamp(30px, 4vw, 40px);
+  --weight-semibold: 650;
+  --weight-bold: 720;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-control: 8px;
+  --radius-panel: 16px;
+  --content-width: 1120px;
+  --dialog-width: 480px;
+  --control-height: 40px;
+  --button-primary-height: 48px;
+  --header-height: 72px;
+  --header-height-mobile: 64px;
+  --brand-icon-size: 40px;
+  --brand-icon-size-mobile: 32px;
+  --room-icon-size: 48px;
+  --icon-size: 20px;
+  --icon-size-small: 16px;
+  --schedule-row-height: 78px;
+  --schedule-time-column: 150px;
+  --schedule-name-column: 160px;
+  --schedule-action-column: 152px;
+  --small-button-height: 36px;
+  --small-button-width: 84px;
+  --touch-height: 44px;
+
+  --shadow-panel: 0 2px 6px #17243a08;
+  --shadow-dialog: 0 16px 48px #17243a30;
+  --shadow-toast: 0 4px 16px #17243a25;
+}

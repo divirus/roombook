@@ -1,0 +1,68 @@
+:global(.booking-dialog) form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+:global(.booking-dialog) form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-label);
+  font-weight: var(--weight-semibold);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+  display: inline;
+}
+
+:global(.booking-dialog) input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch-height);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  background: var(--surface);
+}
+
+:global(.booking-dialog) input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.timeFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+:global(.form-hint) {
+  color: var(--muted);
+  font-size: var(--font-caption);
+  line-height: 1.5;
+}
+
+@media (max-width: 380px) {
+  .timeFields {
+    gap: var(--space-2);
+  }
+}
+
+:global(.booking-dialog) form label {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  :global(.booking-dialog) input {
+    font-size: var(--font-body);
+  }
+}
+
+@media (max-width: 380px) {
+  .timeFields {
+    grid-template-columns: 1fr;
+  }
+}
