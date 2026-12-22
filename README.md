@@ -30,19 +30,24 @@ npm run preview
 
 ## Architecture
 
-- `src/bookings/model.ts` contains the time and interval rules.
-- `src/bookings/bookingApi.ts` is the fetch client and validates API responses.
-- `src/bookings/useBookings.ts` loads the selected day and cancels outdated requests.
-- `src/mocks/handlers.ts` implements the mock HTTP API and localStorage persistence.
-- `src/bookings/BookingDialog.tsx` and `Schedule.tsx` provide the form and schedule.
+- `src/app/` assembles the schedule page.
+- `src/assets/icons/` contains the SVG files used by the Icon component.
+- `src/components/` groups each UI component with its styles.
+- `src/api/` contains the fetch client and response validation.
+- `src/hooks/` coordinates loading, writes and conflict recovery.
+- `src/model/` defines booking types, business rules and schedule calculations.
+- `src/utils/` handles local dates, times and UTC offsets.
+- `src/mocks/` separates MSW request handlers from localStorage access.
+- `src/scss/` contains shared CSS variables in `vars.scss` and base styles in `global.scss`.
+- `src/test/` contains the Vitest setup, unit tests and integration tests.
 
 The mock API supports GET and POST at `/api/bookings`, and PATCH and DELETE at `/api/bookings/:id`. MSW runs in the browser in both development and production builds. Tests use the same handlers in Node.
 
-Dates and times use the browser's local time zone. Past bookings can be viewed and deleted. Editing requires a future start. Data is stored in the current browser under `roombook.bookings.v1`. The demo has no shared database or cross-user concurrency guarantees. Removing that key restores the initial sample data on the next request.
+Dates and times use the browser's local time zone. Past bookings can be viewed or deleted. Editing is available until the booking starts. Data is stored in the current browser under `roombook.bookings.v1`. The demo has no shared database or cross-user concurrency guarantees. Removing that key clears all bookings. A new installation starts with an empty schedule.
 
 ## Verification
 
-The test suite covers interval boundaries, past dates, overlaps, CRUD, API conflicts, retained form values on 409, loading errors and date navigation. The production preview and the desktop create flow were checked in a browser.
+The test suite covers interval boundaries, past dates, overlaps, CRUD, API conflicts, retained form values on 409, loading errors and date navigation. Browser checks included the desktop create flow, opening the form with Enter, returning focus with Escape and checking for horizontal overflow at 320, 375, 390, 701 and 1280 px.
 
 ## Deployment
 
