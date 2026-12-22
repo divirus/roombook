@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { server } from '@mocks/server';
 import { bookingApi } from '@api/bookingApi';
+import { http, HttpResponse } from 'msw';
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 beforeEach(() => {
@@ -17,6 +18,14 @@ afterAll(() => server.close());
 const input = { date: '2026-12-23', start: '09:00', end: '10:00', title: 'Planning' };
 
 describe('mock booking API', () => {
+  it('explains a conflict even when the response has no body', async () => {
+    server.use(http.post('*/api/bookings', () => new HttpResponse(null, { status: 409 })));
+    await expect(bookingApi.create(input)).rejects.toMatchObject({
+      status: 409,
+      message: 'This time is no longer available. Choose another time and try again.',
+    });
+  });
+
   it('rejects overlaps and accepts adjacent bookings', async () => {
     await bookingApi.create(input);
     await expect(
@@ -87,7 +96,7 @@ describe('mock booking API', () => {
     const userBooking = { id: 'user-id', ...input };
     localStorage.setItem('roombook.bookings.v1', JSON.stringify([moved, edited, userBooking]));
     expect(await bookingApi.list(input.date)).toEqual([moved, edited, userBooking]);
-    expect(JSON.parse(localStorage.getItem('roombook.bookings.v1')!)).toEqual([
+    expect(JSON.parse(localStorage.getItem('roombook.bookings.v1') ?? 'null')).toEqual([
       moved,
       edited,
       userBooking,

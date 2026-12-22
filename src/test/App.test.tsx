@@ -195,7 +195,7 @@ describe('room schedule', () => {
     const modal = screen.getByRole('dialog');
     await user.type(within(modal).getByLabelText(/Meeting name/), 'Planning');
     await user.click(within(modal).getByRole('button', { name: 'Create booking' }));
-    await within(modal).findByRole('alert');
+    expect(await within(modal).findByRole('alert')).toHaveTextContent('Time was just booked.');
     expect(within(modal).getByLabelText(/Meeting name/)).toHaveValue('Planning');
     expect(within(modal).getByLabelText('Start time')).toHaveAttribute('aria-invalid', 'true');
     await waitFor(() => expect(loads).toBeGreaterThan(1));

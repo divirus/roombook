@@ -24,8 +24,12 @@ const request = async (url: string, options?: RequestInit): Promise<unknown> => 
   }
   if (!response.ok) {
     const body = await response.json().catch(() => null);
+    const fallback =
+      response.status === 409
+        ? 'This time is no longer available. Choose another time and try again.'
+        : 'Something went wrong. Please try again.';
     const message =
-      typeof body?.message === 'string' ? body.message : 'Something went wrong. Please try again.';
+      typeof body?.message === 'string' && body.message.trim() ? body.message : fallback;
     throw new ApiError(response.status, message);
   }
   if (response.status === 204) return undefined;
