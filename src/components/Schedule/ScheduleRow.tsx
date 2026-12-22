@@ -2,7 +2,7 @@ import s from './Schedule.module.scss';
 import { MIN_DURATION } from '@model/constants';
 import type { DialogState, Interval } from '@model/types';
 import { ScheduleRowActions } from './ScheduleRowActions';
-import { toMinutes } from '@utils/time';
+import { requireMinutes } from '@utils/time';
 
 type RowProps = {
   slot: Interval;
@@ -33,8 +33,8 @@ const describeSlot = ({ booking }: Interval, past: boolean, duration: number) =>
 
 export const ScheduleRow = ({ slot, earliest, onOpen, onBook }: RowProps) => {
   const { start, end } = slot;
-  const startMinute = toMinutes(start)!;
-  const duration = toMinutes(end)! - startMinute;
+  const startMinute = requireMinutes(start);
+  const duration = requireMinutes(end) - startMinute;
   const past = startMinute < earliest;
   const { mark, name, label, available } = describeSlot(slot, past, duration);
   return (

@@ -23,6 +23,12 @@ export const toMinutes = (value: string): number | null => {
   return hours < 24 && mins < 60 ? hours * 60 + mins : null;
 };
 
+export const requireMinutes = (value: string): number => {
+  const minutes = toMinutes(value);
+  if (minutes === null) throw new Error('Invalid time.');
+  return minutes;
+};
+
 export const formatTime = (value: number): string =>
   `${pad(Math.floor(value / 60))}:${pad(value % 60)}`;
 

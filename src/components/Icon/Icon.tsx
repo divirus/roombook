@@ -14,7 +14,7 @@ type IconProps = { name: keyof typeof icons };
 
 export const Icon = ({ name }: IconProps) => (
   <span
-    className={s.icon + ' icon'}
+    className={`${s.icon} icon`}
     aria-hidden="true"
     style={{ maskImage: `url("${icons[name]}")` }}
   />

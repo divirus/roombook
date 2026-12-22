@@ -57,7 +57,8 @@ export const BookingDialog = ({
     mode = DialogMode.View;
 
   useEffect(() => {
-    const element = dialog.current!;
+    const element = dialog.current;
+    if (!element) return;
     const trigger = returnFocus.current;
     element.showModal();
     return () => {
@@ -88,7 +89,7 @@ export const BookingDialog = ({
   return (
     <dialog
       ref={dialog}
-      className={s.bookingDialog + ' booking-dialog'}
+      className={`${s.bookingDialog} booking-dialog`}
       aria-labelledby="dialog-title"
       onCancel={(event) => {
         event.preventDefault();

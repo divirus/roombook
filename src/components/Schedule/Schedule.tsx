@@ -1,6 +1,6 @@
 import { ScheduleRow } from './ScheduleRow';
 import s from '@components/Schedule/Schedule.module.scss';
-import { type DialogState, type Interval } from '@model/types';
+import type { DialogState, Interval } from '@model/types';
 
 type Props = {
   intervals: Interval[];

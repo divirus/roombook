@@ -1,6 +1,6 @@
 import type { Booking, BookingInput, Interval } from '@model/types';
 import { OPEN, CLOSE, DEFAULT_DURATION, MIN_DURATION } from '@model/constants';
-import { toMinutes, formatTime } from '@utils/time';
+import { requireMinutes, formatTime } from '@utils/time';
 import { earliestMinute } from '@model/validation';
 
 export const getSchedule = (bookings: Booking[], earliest = OPEN): Interval[] => {
@@ -15,8 +15,8 @@ export const getSchedule = (bookings: Booking[], earliest = OPEN): Interval[] =>
   };
   let cursor = OPEN;
   for (const booking of [...bookings].sort((a, b) => a.start.localeCompare(b.start))) {
-    const start = toMinutes(booking.start)!;
-    const end = toMinutes(booking.end)!;
+    const start = requireMinutes(booking.start);
+    const end = requireMinutes(booking.end);
     addGap(cursor, start);
     result.push({ start: booking.start, end: booking.end, booking });
     cursor = Math.max(cursor, end);
@@ -35,10 +35,10 @@ export const firstAvailable = (
 
   for (const interval of intervals) {
     if (interval.booking) continue;
-    const end = toMinutes(interval.end)!;
+    const end = requireMinutes(interval.end);
     if (end - earliest < MIN_DURATION) continue;
 
-    const start = Math.max(toMinutes(interval.start)!, earliest);
+    const start = Math.max(requireMinutes(interval.start), earliest);
     if (end - start < MIN_DURATION) continue;
 
     return {
