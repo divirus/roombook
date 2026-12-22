@@ -53,10 +53,12 @@ The test suite covers interval boundaries, past dates, overlaps, CRUD, API confl
 
 Deploy the `dist` directory after `npm run build` to an HTTPS static host. Keep `mockServiceWorker.js` at the deployment root. The default configuration expects deployment at the domain root.
 
-Repository and deployed demo links are not yet available.
+Repository: [divirus/roombook](https://github.com/divirus/roombook).
+
+The deployed demo URL will be added after publication.
 
 ## Scope and time
 
-The requested booking workflow is implemented. Shared server storage, authentication and multiple rooms are outside this demo's scope. Remaining delivery work includes publishing the repository and demo, and adding their URLs here. A manual screen-reader audit remains to be done.
+The requested booking workflow is implemented. Shared server storage, authentication and multiple rooms are outside this demo's scope. Remaining delivery work includes publishing the demo and adding its URL here. A manual screen-reader audit remains to be done.
 
 Implementation session elapsed time was approximately 15 minutes, including dependency installation and verification. Earlier planning time was not tracked in this session.
