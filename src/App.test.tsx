@@ -8,6 +8,9 @@ import { App } from './App';
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem('roombook.bookings.v1', JSON.stringify([
+    { id: 'test-1', date: '2026-12-22', start: '10:00', end: '11:30', title: 'Product planning' },
+  ]));
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(2026, 11, 22, 9, 0));
 });
