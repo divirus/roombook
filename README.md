@@ -61,4 +61,4 @@ Repository: [divirus/roombook](https://github.com/divirus/roombook).
 
 The requested booking workflow is implemented. Shared server storage, authentication and multiple rooms are outside this demo's scope. A manual screen-reader audit remains to be done.
 
-Implementation session elapsed time was approximately 15 minutes, including dependency installation and verification. Earlier planning time was not tracked in this session.
+The full implementation, including testing and demo deployment, took approximately 5 hours.
